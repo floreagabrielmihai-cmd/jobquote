@@ -1,0 +1,7 @@
+import { Estimate } from './types';
+export const demoEstimates: Estimate[] = [
+ {id:'JQ-1048',number:'JQ-1048',clientName:'James Wilson',clientEmail:'james@example.com',title:'Bathroom repairs',status:'accepted',currency:'USD',issueDate:'2026-12-18',validUntil:'2027-01-17',items:[{id:'1',description:'Replace bathroom tap',quantity:1,unit:'job',unitPrice:180},{id:'2',description:'Materials and fittings',quantity:1,unit:'lot',unitPrice:95}],notes:'Work area to be accessible before arrival.',taxRate:0,discount:0},
+ {id:'JQ-1047',number:'JQ-1047',clientName:'Sarah Miller',clientEmail:'sarah@example.com',title:'Kitchen plumbing',status:'sent',currency:'USD',issueDate:'2026-12-20',validUntil:'2027-01-19',items:[{id:'1',description:'Install kitchen sink',quantity:1,unit:'job',unitPrice:320},{id:'2',description:'Pipework and fittings',quantity:1,unit:'lot',unitPrice:110}],notes:'',taxRate:0,discount:0},
+ {id:'JQ-1046',number:'JQ-1046',clientName:'David Brown',clientEmail:'david@example.com',title:'Door and lock repair',status:'draft',currency:'USD',issueDate:'2026-12-22',validUntil:'2027-01-21',items:[{id:'1',description:'Repair internal door',quantity:2,unit:'hour',unitPrice:65}],notes:'',taxRate:0,discount:0},
+ {id:'JQ-1045',number:'JQ-1045',clientName:'Olivia Green',clientEmail:'olivia@example.com',title:'Flat-pack furniture assembly',status:'declined',currency:'USD',issueDate:'2026-12-12',validUntil:'2027-01-11',items:[{id:'1',description:'Assemble wardrobe',quantity:1,unit:'job',unitPrice:150}],notes:'',taxRate:0,discount:0}
+];
