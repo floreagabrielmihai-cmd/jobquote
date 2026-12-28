@@ -1,0 +1,2 @@
+export function money(value:number,currency='USD'){return new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:2}).format(value)}
+export function estimateTotal(items:{quantity:number;unitPrice:number}[],taxRate:number,discount:number){const subtotal=items.reduce((s,i)=>s+i.quantity*i.unitPrice,0);const discounted=Math.max(0,subtotal-discount);return {subtotal,discounted,tax:discounted*taxRate/100,total:discounted*(1+taxRate/100)}}
