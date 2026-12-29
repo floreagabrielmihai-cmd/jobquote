@@ -10,91 +10,157 @@ export default function LoginPage() {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  async function signUp() {
+  async function handleAuth(action: 'signup' | 'signin') {
     if (!supabase) {
-      setMessage('Supabase is not configured.');
+      setMessage('Connection to Supabase is missing.');
+      return;
+    }
+
+    if (!email.trim() || !password) {
+      setMessage('Please enter your email and password.');
       return;
     }
 
     setLoading(true);
     setMessage('');
 
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
+    const result =
+      action === 'signup'
+        ? await supabase.auth.signUp({
+            email: email.trim(),
+            password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/auth/callback`,
+            },
+          })
+        : await supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password,
+          });
 
-    setMessage(
-      error
-        ? error.message
-        : 'Check your email for the confirmation link.'
-    );
     setLoading(false);
-  }
 
-  async function signIn() {
-    if (!supabase) {
-      setMessage('Supabase is not configured.');
+    if (result.error) {
+      setMessage(result.error.message);
       return;
     }
 
-    setLoading(true);
-    setMessage('');
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    setMessage(error ? error.message : 'Signed in successfully.');
-    setLoading(false);
-
-    if (!error) window.location.href = '/';
+    if (action === 'signup') {
+      setMessage('Account created! Check your email to confirm it.');
+    } else {
+      window.location.href = '/';
+    }
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <div className="w-full max-w-md space-y-5 rounded-xl border p-8">
-        <h1 className="text-2xl font-bold">JobQuote</h1>
+    <main style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 24,
+      background: '#f5f5f5'
+    }}>
+      <section style={{
+        width: '100%',
+        maxWidth: 420,
+        padding: 28,
+        background: '#ffffff',
+        border: '1px solid #dddddd',
+        borderRadius: 12,
+        color: '#111111'
+      }}>
+        <h1 style={{ fontSize: 28, fontWeight: 'bold' }}>JobQuote</h1>
         <p>Sign in or create your account.</p>
 
+        <label style={{ display: 'block', marginTop: 20, fontWeight: 'bold' }}>
+          Email address
+        </label>
         <input
-          className="w-full rounded-lg border p-3"
           type="email"
-          placeholder="Email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@example.com"
+          autoComplete="email"
+          style={{
+            display: 'block',
+            width: '100%',
+            boxSizing: 'border-box',
+            padding: 14,
+            marginTop: 8,
+            border: '2px solid #555555',
+            borderRadius: 6,
+            background: '#ffffff',
+            color: '#111111',
+            fontSize: 16
+          }}
         />
 
+        <label style={{ display: 'block', marginTop: 20, fontWeight: 'bold' }}>
+          Password
+        </label>
         <input
-          className="w-full rounded-lg border p-3"
           type="password"
-          placeholder="Password (at least 6 characters)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          placeholder="At least 6 characters"
+          autoComplete="current-password"
+          style={{
+            display: 'block',
+            width: '100%',
+            boxSizing: 'border-box',
+            padding: 14,
+            marginTop: 8,
+            border: '2px solid #555555',
+            borderRadius: 6,
+            background: '#ffffff',
+            color: '#111111',
+            fontSize: 16
+          }}
         />
 
         <button
-          className="w-full rounded-lg bg-black p-3 text-white"
-          onClick={signIn}
+          type="button"
           disabled={loading}
+          onClick={() => handleAuth('signin')}
+          style={{
+            width: '100%',
+            padding: 14,
+            marginTop: 24,
+            background: '#111111',
+            color: '#ffffff',
+            border: 0,
+            borderRadius: 6,
+            fontSize: 16
+          }}
         >
           Sign in
         </button>
 
         <button
-          className="w-full rounded-lg border p-3"
-          onClick={signUp}
+          type="button"
           disabled={loading}
+          onClick={() => handleAuth('signup')}
+          style={{
+            width: '100%',
+            padding: 14,
+            marginTop: 12,
+            background: '#ffffff',
+            color: '#111111',
+            border: '1px solid #111111',
+            borderRadius: 6,
+            fontSize: 16
+          }}
         >
           Create account
         </button>
 
-        {message && <p className="text-sm">{message}</p>}
-      </div>
+        {message && (
+          <p style={{ marginTop: 18, overflowWrap: 'anywhere' }}>
+            {message}
+          </p>
+        )}
+      </section>
     </main>
   );
 }
